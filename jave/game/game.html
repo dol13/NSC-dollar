@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Simple Tax Very Easy</title>
+    <link rel="stylesheet" href="game.css?v=42">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <!-- พื้นหลังภาพ -->
+    <div class="background-image"></div>
+
+    <!-- Overlay สีดำด้านซ้าย -->
+    <div class="left-overlay">
+        <!-- Title -->
+        <div class="title-box">
+            <div class="title-text">
+                <div class="title-line1">The Simple Tax</div>
+                <div class="title-line2">Very Easy</div>
+            </div>
+        </div>
+
+        <!-- เมนูปุ่ม -->
+        <div class="menu-buttons">
+            <button class="menu-btn" id="startGameBtn">เริ่มเกม</button>
+            <button class="menu-btn" id="profileBtn">โปรไฟล์</button>
+            <button class="menu-btn" id="logoutBtn">ออกจากระบบ</button>
+        </div>
+    </div>
+
+    <!-- ปุ่มดูอันดับผู้เล่น มุมขวาบน -->
+    <button class="ranking-btn" onclick="window.location.href='ranking.html'">
+        <span class="trophy-icon">🏆</span>
+        <span class="ranking-text">ดูอันดับผู้เล่น</span>
+    </button>
+
+    <script src="track_playtime.js"></script>
+    <script src="game.js?v=40"></script>
+</body>
+
+</html>

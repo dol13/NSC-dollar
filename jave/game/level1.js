@@ -1,0 +1,357 @@
+// ตรวจสอบว่าผู้ใช้ล็อกอินอยู่หรือไม่
+window.addEventListener('DOMContentLoaded', () => {
+    const currentUser = localStorage.getItem('currentUser');
+
+    if (!currentUser) {
+        window.location.href = '../index.html';
+        return;
+    }
+
+    // ตรวจสอบว่าถูกเข้าถึงโดยตรงหรือไม่ (ไม่ผ่าน iframe)
+    // อนุญาตให้เข้าถึงได้โดยตรงเพราะเป็นหน้าเกมที่ต้องเปิดเต็มจอ
+
+    // เริ่มเนื้อเรื่อง
+    initStory();
+});
+
+// ข้อมูลเนื้อเรื่อง (จะถูกแทนที่ชื่อผู้เล่นใน initStory)
+let storyData = [
+    {
+        speaker: 'teacher',
+        text: 'สวัสดี! {playerName} ฉันคือครูกิต ยินดีต้อนรับสู่ด่านฝึกสอนของเกมภาษี'
+    },
+    {
+        speaker: 'teacher',
+        text: 'ในด่านนี้คุณจะได้เรียนรู้การคำนวณภาษีมูลค่าเพิ่ม (VAT) 7%'
+    },
+    {
+        speaker: 'teacher',
+        text: 'ภาษี VAT 7% คือภาษีที่คิดจากราคาสินค้าหรือบริการก่อนภาษี'
+    },
+    {
+        speaker: 'teacher',
+        text: 'สูตรการคำนวณ: ภาษี VAT = ราคาก่อนภาษี × 7% หรือ ราคาก่อนภาษี × 0.07'
+    },
+    {
+        speaker: 'teacher',
+        text: 'ตัวอย่าง: ถ้าราคาสินค้าก่อนภาษีคือ 1,000 บาท ภาษี VAT = 1,000 × 0.07 = 70 บาท'
+    },
+    {
+        speaker: 'teacher',
+        text: 'ตอนนี้คุณพร้อมที่จะเริ่มทดสอบแล้ว! มาฝึกคำนวณภาษี VAT กันเลย'
+    }
+];
+
+// ตัวแปรสำหรับเกม
+let currentStoryIndex = 0;
+let currentQuestionIndex = 0;
+let score = 0;
+let questions = [];
+
+// เริ่มต้นเนื้อเรื่อง
+function initStory() {
+    // ดึงชื่อผู้เล่นจาก localStorage
+    const currentUser = localStorage.getItem('currentUser');
+    let playerName = 'ผู้เล่น';
+
+    if (currentUser) {
+        try {
+            const user = JSON.parse(currentUser);
+            playerName = user.username || 'ผู้เล่น';
+        } catch (e) {
+            console.error('Error parsing user data:', e);
+        }
+    }
+
+    // แทนที่ {playerName} ในข้อความด้วยชื่อผู้เล่นจริง
+    storyData = storyData.map(dialogue => ({
+        ...dialogue,
+        text: dialogue.text.replace('{playerName}', playerName)
+    }));
+
+    currentStoryIndex = 0;
+    showStoryDialogue();
+}
+
+// แสดงเนื้อเรื่อง
+function showStoryDialogue() {
+    const dialogueContent = document.getElementById('dialogueContent');
+    const nextBtn = document.getElementById('nextBtn');
+    const char1 = document.getElementById('character1');
+
+
+    if (currentStoryIndex >= storyData.length) {
+        // จบเนื้อเรื่อง เริ่มเกม
+        startGame();
+        return;
+    }
+
+    const currentDialogue = storyData[currentStoryIndex];
+
+    // แสดงข้อความ
+    dialogueContent.textContent = currentDialogue.text;
+
+    // จัดการตัวละคร (ตัวที่พูด = active, ตัวอื่น = inactive)
+    // จัดการตัวละคร (ตัวที่พูด = active, ตัวอื่น = inactive)
+    if (currentDialogue.speaker === 'teacher') {
+        char1.classList.add('active');
+        char1.classList.remove('inactive');
+    } else {
+        char1.classList.add('inactive');
+        char1.classList.remove('active');
+    }
+
+    // Event listener สำหรับปุ่มถัดไป
+    nextBtn.onclick = () => {
+        currentStoryIndex++;
+        showStoryDialogue();
+    };
+}
+
+// เริ่มเกม
+function startGame() {
+    // ซ่อนส่วนเนื้อเรื่อง
+    document.getElementById('storySection').style.display = 'none';
+
+    // แสดงส่วนเกม
+    document.getElementById('gameSection').style.display = 'flex';
+
+    // สร้างโจทย์
+    generateQuestions();
+
+    // แสดงโจทย์แรก
+    showQuestion();
+}
+
+// สร้างโจทย์
+function generateQuestions() {
+    questions = [];
+
+    for (let i = 0; i < 5; i++) {
+        // สุ่มราคาก่อนภาษีระหว่าง 100-10000 บาท
+        const price = Math.floor(Math.random() * 9900) + 100;
+        const vat = price * 0.07;
+        const correctAnswer = Math.round(vat * 100) / 100; // ปัดเป็น 2 ทศนิยม
+
+        questions.push({
+            question: `ถ้าราคาสินค้าก่อนภาษีคือ ${price.toLocaleString('th-TH')} บาท`,
+            details: `คำนวณภาษี VAT 7% (ตอบเป็นทศนิยม 2 ตำแหน่ง)`,
+            correctAnswer: correctAnswer,
+            price: price
+        });
+    }
+}
+
+// แสดงโจทย์
+function showQuestion() {
+    if (currentQuestionIndex >= questions.length) {
+        // จบเกม
+        endGame();
+        return;
+    }
+
+    const question = questions[currentQuestionIndex];
+    const questionContainer = document.getElementById('questionContainer');
+    const questionNumber = document.getElementById('questionNumber');
+    const answerInput = document.getElementById('answerInput');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // แสดงโจทย์
+    questionContainer.innerHTML = `
+        <div class="question-text">${question.question}</div>
+        <div class="question-details">${question.details}</div>
+    `;
+
+    // อัปเดตหมายเลขคำถาม
+    questionNumber.textContent = currentQuestionIndex + 1;
+
+    // ล้างช่องคำตอบ
+    answerInput.value = '';
+    answerInput.focus();
+
+    // Event listener สำหรับปุ่มส่งคำตอบ
+    submitBtn.onclick = () => {
+        checkAnswer(question);
+    };
+
+    // กด Enter เพื่อส่งคำตอบ
+    answerInput.onkeypress = (e) => {
+        if (e.key === 'Enter') {
+            checkAnswer(question);
+        }
+    };
+}
+
+// ตรวจสอบคำตอบ
+function checkAnswer(question) {
+    const answerInput = document.getElementById('answerInput');
+    const userAnswer = parseFloat(answerInput.value);
+    const correctAnswer = question.correctAnswer;
+
+    // ตรวจสอบว่าตอบถูกหรือไม่ (ยอมรับความคลาดเคลื่อน 0.01)
+    const isCorrect = Math.abs(userAnswer - correctAnswer) < 0.01;
+
+    if (isCorrect) {
+        score += 20; // ได้ 20 คะแนนต่อข้อ
+        document.getElementById('score').textContent = score;
+
+        Swal.fire({
+            icon: 'success',
+            title: 'ถูกต้อง!',
+            text: `คำตอบที่ถูกต้องคือ ${correctAnswer.toLocaleString('th-TH')} บาท`,
+            confirmButtonText: 'ถัดไป',
+            customClass: {
+                popup: 'swal-game-popup',
+                title: 'swal-game-title',
+                htmlContainer: 'swal-game-text',
+                confirmButton: 'swal-game-confirm'
+            },
+            backdrop: false
+        }).then(() => {
+            currentQuestionIndex++;
+            showQuestion();
+        });
+    } else {
+        Swal.fire({
+            icon: 'error',
+            title: 'ผิด!',
+            text: `คำตอบที่ถูกต้องคือ ${correctAnswer.toLocaleString('th-TH')} บาท`,
+            confirmButtonText: 'ถัดไป',
+            customClass: {
+                popup: 'swal-game-popup',
+                title: 'swal-game-title',
+                htmlContainer: 'swal-game-text',
+                confirmButton: 'swal-game-confirm'
+            },
+            backdrop: false
+        }).then(() => {
+            currentQuestionIndex++;
+            showQuestion();
+        });
+    }
+}
+
+// จบเกม
+function endGame() {
+    const percentage = (score / 100) * 100;
+    let message = '';
+    let icon = 'info';
+
+    if (percentage === 100) {
+        message = 'ยอดเยี่ยมมาก! คุณได้คะแนนเต็ม!';
+        icon = 'success';
+    } else if (percentage >= 60) {
+        message = 'ดีมาก! คุณผ่านด่านนี้แล้ว!';
+        icon = 'success';
+    } else {
+        message = 'คุณยังไม่ผ่านด่านนี้ ลองใหม่อีกครั้งนะ!';
+        icon = 'warning';
+    }
+
+    const isPassed = percentage >= 60;
+
+    // คำนวณดาว
+    let stars = 0;
+    if (percentage === 100) stars = 3;
+    else if (percentage >= 80) stars = 2;
+    else if (percentage >= 60) stars = 1;
+
+    // สร้าง HTML ดาว
+    let starsHtml = '<div class="star-rating">';
+    for (let i = 1; i <= 3; i++) {
+        const isFilled = i <= stars;
+        // เพิ่ม style animation-delay ให้ดาวแต่ละดวงขึ้นไม่พร้อมกัน
+        const delay = (i - 1) * 0.2;
+        starsHtml += `<i class="fa-solid fa-star star ${isFilled ? 'filled' : ''}" style="animation-delay: ${delay}s"></i>`;
+    }
+    starsHtml += '</div>';
+
+    Swal.fire({
+        icon: icon,
+        title: 'จบเกม!',
+        html: `<div style="font-size: 20px; margin: 20px 0;">
+                <p>คะแนนของคุณ: <strong>${score}/100</strong></p>
+                ${starsHtml}
+                <p>${message}</p>
+            </div>`,
+        showConfirmButton: isPassed,
+        confirmButtonText: 'ด่านถัดไป',
+        showDenyButton: true,
+        denyButtonText: 'เล่นอีกครั้ง',
+        showCancelButton: true,
+        cancelButtonText: 'กลับไปเมนูเลือกด่าน',
+        customClass: {
+            popup: 'swal-game-popup',
+            title: 'swal-game-title',
+            htmlContainer: 'swal-game-text',
+            confirmButton: 'swal-game-confirm',
+            denyButton: 'swal-game-confirm', // Reuse same style or add new one? Let's Reuse.
+            cancelButton: 'swal-game-cancel'
+        },
+        backdrop: false
+    }).then((result) => {
+        // อัปเดต current_level ถ้าผ่าน (คะแนน >= 60)
+        if (isPassed) {
+            updateUserLevel(1, stars);
+        }
+
+        if (result.isConfirmed) {
+            // ไปด่านถัดไป
+            window.location.href = 'level2.html';
+        } else if (result.isDenied) {
+            // เล่นอีกครั้ง
+            window.location.reload();
+        } else {
+            // กลับไปเมนู (Cancel or close)
+            window.location.href = 'level_select.html';
+        }
+    });
+}
+
+// อัปเดตระดับผู้ใช้
+async function updateUserLevel(level, stars) {
+    const currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) return;
+
+    try {
+        const user = JSON.parse(currentUser);
+
+        const response = await fetch('../update_profile.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                user_id: user.id,
+                current_level: level,
+                stars: stars
+            })
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            console.log('Level updated successfully');
+        }
+    } catch (error) {
+        console.error('Error updating level:', error);
+    }
+}
+
+// ปุ่มกลับ
+document.getElementById('backBtn').addEventListener('click', () => {
+    Swal.fire({
+        title: 'ออกจากเกม?',
+        text: "ความคืบหน้าในด่านนี้จะไม่ถูกบันทึก",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'ออก',
+        cancelButtonText: 'ยกเลิก',
+        backdrop: false
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = 'level_select.html';
+        }
+    });
+});

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อันดับผู้เล่น - The Simple Tax</title>
+    <link rel="stylesheet" href="ranking.css?v=4">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🏆 อันดับผู้เล่น</h1>
+            <p class="subtitle">สุดยอดผู้เชี่ยวชาญด้านภาษี</p>
+        </div>
+
+        <div class="ranking-container">
+            <div class="ranking-header">
+                <div class="rank-col">อันดับ</div>
+                <div class="name-col">ชื่อผู้เล่น</div>
+                <div class="level-col">ระดับ (Score)</div>
+                <div class="time-col">เวลาเล่น</div>
+            </div>
+
+            <div id="rankingList" class="ranking-list">
+                <!-- Data will be populated by JS -->
+                <div class="loading">กำลังโหลดข้อมูล...</div>
+            </div>
+        </div>
+
+        <button id="backBtn" class="back-btn">
+            <i class="fas fa-arrow-left"></i> กลับไปเมนูหลัก
+        </button>
+    </div>
+
+    <script src="ranking.js?v=6"></script>
+    <script src="bg_music.js"></script>
+</body>
+
+</html>

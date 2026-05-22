@@ -1,0 +1,713 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #d4a574 0%, #c98f5f 100%);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.background {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Container สำหรับเกม (โหลด game.html ภายใน index.html) */
+#gameFrameContainer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999;
+    background: #000;
+}
+
+#gameFrame {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ซ่อนส่วน login/register เมื่ออยู่ในโหมดเกม */
+body.in-game #authBackground {
+    display: none;
+}
+
+body.in-game #gameFrameContainer {
+    display: block;
+}
+
+/* Pixel Art Scene - Background Image */
+.pixel-art-scene {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    background-image: url('22772.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Wall */
+.wall {
+    position: absolute;
+    width: 100%;
+    height: 60%;
+    top: 0;
+    background: linear-gradient(to bottom, #f5e6d3 0%, #e8d4b8 50%, #dcc8a8 100%);
+    z-index: 1;
+}
+
+/* Floor */
+.floor {
+    position: absolute;
+    width: 100%;
+    height: 40%;
+    bottom: 0;
+    background: linear-gradient(to bottom, #d4b896 0%, #c8a886 100%);
+    z-index: 1;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Bookshelf */
+.bookshelf {
+    position: absolute;
+    left: 3%;
+    bottom: 40%;
+    width: 100px;
+    height: 250px;
+    background: #a0826d;
+    border: 4px solid #8b6f47;
+    z-index: 5;
+    box-shadow: 2px 2px 0 #6b5435;
+}
+
+.shelf {
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #6b5435;
+    left: 0;
+}
+
+.shelf-1 { top: 20%; }
+.shelf-2 { top: 40%; }
+.shelf-3 { top: 60%; }
+.shelf-4 { top: 80%; }
+
+.book {
+    position: absolute;
+    width: 80%;
+    height: 15px;
+    left: 10%;
+    border: 1px solid #5a4a3a;
+}
+
+.book-1 { top: 5%; background: #8b6f47; }
+.book-2 { top: 7%; background: #a0826d; }
+.book-3 { top: 25%; background: #6b5435; }
+.book-4 { top: 27%; background: #8b6f47; }
+.book-5 { top: 45%; background: #a0826d; }
+.book-6 { top: 47%; background: #6b5435; }
+.book-7 { top: 65%; background: #8b6f47; }
+.book-8 { top: 67%; background: #a0826d; }
+
+/* Window */
+.window {
+    position: absolute;
+    right: 8%;
+    top: 10%;
+    width: 280px;
+    height: 320px;
+    z-index: 3;
+}
+
+.window-frame {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #8b6f47;
+    border: 6px solid #6b5435;
+    box-shadow: 
+        inset 0 0 0 3px #a0826d,
+        0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.window-glass {
+    position: absolute;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+    top: 6px;
+    left: 6px;
+    background: linear-gradient(to bottom, #e8f4f8 0%, #d0e8f0 100%);
+    opacity: 0.9;
+}
+
+.window-city {
+    position: absolute;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+    top: 6px;
+    left: 6px;
+    background: linear-gradient(to bottom, 
+        rgba(200, 220, 240, 0.4) 0%, 
+        rgba(200, 220, 240, 0.4) 60%,
+        rgba(180, 200, 220, 0.6) 60%,
+        rgba(180, 200, 220, 0.6) 100%
+    );
+}
+
+.building {
+    position: absolute;
+    bottom: 0;
+    background: rgba(120, 140, 160, 0.6);
+    border: 1px solid rgba(100, 120, 140, 0.8);
+}
+
+.building-1 {
+    left: 10%;
+    width: 40px;
+    height: 60%;
+}
+
+.building-2 {
+    left: 30%;
+    width: 35px;
+    height: 80%;
+}
+
+.building-3 {
+    left: 50%;
+    width: 45px;
+    height: 50%;
+}
+
+.building-4 {
+    left: 70%;
+    width: 38px;
+    height: 70%;
+}
+
+/* Desk */
+.desk {
+    position: absolute;
+    left: 12%;
+    bottom: 20%;
+    width: 220px;
+    height: 80px;
+    z-index: 4;
+}
+
+.desk-top {
+    position: absolute;
+    width: 100%;
+    height: 12px;
+    background: #a0826d;
+    border: 2px solid #8b6f47;
+    box-shadow: 0 3px 0 #6b5435;
+}
+
+.desk-leg {
+    position: absolute;
+    width: 8px;
+    height: 60px;
+    background: #8b6f47;
+    border: 1px solid #6b5435;
+    bottom: -60px;
+}
+
+.leg-left { left: 10px; }
+.leg-right { right: 10px; }
+
+/* Laptop */
+.laptop {
+    position: absolute;
+    left: 15%;
+    bottom: 28%;
+    width: 80px;
+    height: 50px;
+    z-index: 6;
+}
+
+.laptop-base {
+    position: absolute;
+    width: 100%;
+    height: 60%;
+    bottom: 0;
+    background: #2a2a2a;
+    border: 2px solid #1a1a1a;
+    border-radius: 2px;
+}
+
+.laptop-screen {
+    position: absolute;
+    width: 100%;
+    height: 40%;
+    top: 0;
+    background: #1a1a1a;
+    border: 2px solid #0a0a0a;
+    border-radius: 2px 2px 0 0;
+    box-shadow: 0 -2px 0 #3a3a3a;
+}
+
+.laptop-keyboard {
+    position: absolute;
+    width: 90%;
+    height: 30%;
+    bottom: 5px;
+    left: 5%;
+    background: #1a1a1a;
+    border: 1px solid #0a0a0a;
+}
+
+/* Character */
+.character {
+    position: absolute;
+    left: 18%;
+    bottom: 20%;
+    width: 60px;
+    height: 100px;
+    z-index: 7;
+}
+
+.head {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    top: 0;
+    left: 15px;
+    background: #f4d4a0;
+    border: 1px solid #e8c89a;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.hair {
+    position: absolute;
+    width: 35px;
+    height: 20px;
+    top: -5px;
+    left: -2px;
+    background: #2a1a0a;
+    border-radius: 50% 50% 0 0;
+    border: 1px solid #1a0a00;
+}
+
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.glasses {
+    position: absolute;
+    width: 28px;
+    height: 12px;
+    top: 10px;
+    left: 1px;
+}
+
+.glass {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #1a1a1a;
+    border-radius: 50%;
+    background: rgba(200, 200, 255, 0.1);
+}
+
+.glass-left {
+    left: 0;
+}
+
+.glass-right {
+    right: 0;
+}
+
+.bridge {
+    position: absolute;
+    width: 4px;
+    height: 2px;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+}
+
+.body {
+    position: absolute;
+    width: 40px;
+    height: 50px;
+    top: 28px;
+    left: 10px;
+}
+
+.shirt {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #b8cfe8 0%, #9bb5d1 100%);
+    border: 1px solid #7a95b1;
+    border-radius: 0 0 20% 20%;
+    box-shadow: inset 0 -2px 0 #7a95b1;
+}
+
+.collar {
+    position: absolute;
+    width: 80%;
+    height: 8px;
+    top: 0;
+    left: 10%;
+    background: #d0e0f0;
+    border: 1px solid #b8cfe8;
+    border-radius: 2px;
+}
+
+.arm {
+    position: absolute;
+    width: 12px;
+    height: 35px;
+    background: #f4d4a0;
+    border: 1px solid #e8c89a;
+}
+
+.arm-right {
+    top: 35px;
+    right: -5px;
+    transform: rotate(15deg);
+}
+
+.arm-left {
+    top: 35px;
+    left: -5px;
+    transform: rotate(-15deg);
+}
+
+.hand {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    bottom: -5px;
+    right: 0;
+    background: #f4d4a0;
+    border: 1px solid #e8c89a;
+    border-radius: 50%;
+}
+
+.pen {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    bottom: 5px;
+    right: 4px;
+    background: #1a1a1a;
+    transform: rotate(45deg);
+}
+
+/* Chair */
+.chair {
+    position: absolute;
+    left: 14%;
+    bottom: 20%;
+    width: 50px;
+    height: 60px;
+    z-index: 3;
+}
+
+.chair-back {
+    position: absolute;
+    width: 45px;
+    height: 40px;
+    top: 0;
+    left: 2px;
+    background: #6b5435;
+    border: 2px solid #5a4a3a;
+    border-radius: 5px 5px 0 0;
+}
+
+.chair-seat {
+    position: absolute;
+    width: 50px;
+    height: 8px;
+    top: 38px;
+    background: #8b6f47;
+    border: 2px solid #6b5435;
+    border-radius: 0 0 3px 3px;
+}
+
+.chair-leg {
+    position: absolute;
+    width: 3px;
+    height: 20px;
+    background: #6b5435;
+    border: 1px solid #5a4a3a;
+    bottom: -20px;
+}
+
+.chair .leg-1 { left: 5px; }
+.chair .leg-2 { right: 5px; }
+.chair .leg-3 { left: 5px; transform: rotate(10deg); }
+.chair .leg-4 { right: 5px; transform: rotate(-10deg); }
+
+/* Background desks and chairs */
+.desk-2 {
+    left: 55%;
+    bottom: 25%;
+    width: 180px;
+    opacity: 0.6;
+    z-index: 2;
+}
+
+.chair-2 {
+    left: 58%;
+    bottom: 25%;
+    opacity: 0.5;
+    z-index: 2;
+}
+
+.chair-3 {
+    left: 70%;
+    bottom: 25%;
+    opacity: 0.5;
+    z-index: 2;
+}
+
+.chair-back-seat {
+    position: absolute;
+    width: 40px;
+    height: 35px;
+    background: #6b5435;
+    border: 2px solid #5a4a3a;
+    border-radius: 3px;
+}
+
+/* Form Container */
+.form-container {
+    position: absolute;
+    right: 150px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: #fff8e1;
+    border: 3px solid #ff9800;
+    border-radius: 8px;
+    padding: 30px;
+    max-width: 450px;
+    width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.form-container[style*="display: none"] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #ff9800;
+}
+
+.form-icon {
+    font-size: 24px;
+    filter: grayscale(0.3);
+}
+
+.form-header h2 {
+    color: #ff6f00;
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #5d4037;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ffb74d;
+    border-radius: 4px;
+    background: white;
+    font-size: 1em;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #ff9800;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.2);
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+.date-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.date-input-wrapper input {
+    flex: 1;
+}
+
+.calendar-icon {
+    position: absolute;
+    right: 15px;
+    font-size: 18px;
+    pointer-events: none;
+    color: #ff9800;
+}
+
+/* Hide default date picker icon on some browsers */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.error-message {
+    color: #d32f2f;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 4px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.form-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn-primary {
+    background: #64b5f6;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+    background: #42a5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #64b5f6;
+    border: 2px solid #ff9800;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #fff3e0;
+    border-color: #ff6f00;
+}
+
+/* ===== SweetAlert2 Theme สำหรับหน้า index/login ===== */
+.swal-auth-popup {
+    background: #fff8e1 !important;
+    border: 3px solid #ff9800;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.swal-auth-title {
+    color: #ff6f00 !important;
+    font-weight: 700 !important;
+}
+
+.swal-auth-text {
+    color: #5d4037 !important;
+}
+
+.swal-auth-confirm {
+    background: #64b5f6 !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+}
+
+.swal-auth-confirm:hover {
+    background: #42a5f5 !important;
+}
+
+@media (max-width: 768px) {
+    .form-container {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 20px;
+        width: calc(100% - 20px);
+        max-width: 350px;
+    }
+    
+    .form-header h2 {
+        font-size: 1.5em;
+    }
+    
+    .pixel-art-scene {
+        opacity: 0.7;
+    }
+    
+    .character,
+    .desk,
+    .chair {
+        transform: scale(0.8);
+    }
+}

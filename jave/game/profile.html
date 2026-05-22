@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรไฟล์</title>
+    <link rel="stylesheet" href="profile.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <!-- พื้นหลังภาพ -->
+    <div class="background-image"></div>
+
+    <!-- Container หลัก -->
+    <div class="profile-container">
+        <!-- Header -->
+        <div class="profile-header">
+            <div class="profile-icon">👤</div>
+            <h1>โปรไฟล์</h1>
+        </div>
+
+        <!-- ข้อมูลผู้ใช้ -->
+        <div class="profile-content">
+            <div class="profile-info-card">
+                <div class="info-row">
+                    <span class="info-label">ชื่อผู้ใช้:</span>
+                    <span class="info-value" id="usernameDisplay">-</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">เพศ:</span>
+                    <span class="info-value" id="genderDisplay">-</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">วันเกิด:</span>
+                    <span class="info-value" id="birthdateDisplay">-</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">อายุ:</span>
+                    <span class="info-value" id="ageDisplay">-</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">เวลาเล่น:</span>
+                    <span class="info-value" id="playTimeDisplay">-</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">ด่านที่ไปถึง:</span>
+                    <span class="info-value" id="currentLevelDisplay">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ปุ่มกลับ -->
+        <div class="profile-buttons">
+            <button class="profile-btn" id="backToGameBtn">กลับไปหน้าเกม</button>
+        </div>
+    </div>
+
+    <script src="track_playtime.js"></script>
+    <script src="profile.js"></script>
+    <script src="bg_music.js"></script>
+</body>
+
+</html>

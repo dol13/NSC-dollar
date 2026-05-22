@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เลือกด่าน</title>
+    <link rel="stylesheet" href="level_select.css?v=20">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <!-- พื้นหลังภาพ -->
+    <div class="background-image"></div>
+
+    <!-- Container หลัก -->
+    <div class="level-select-container">
+        <!-- Header -->
+        <div class="level-header">
+            <h1>Level Select</h1>
+        </div>
+
+        <!-- Grid ด่าน -->
+        <div class="levels-grid" id="levelsGrid">
+            <!-- ด่านจะถูกสร้างด้วย JavaScript -->
+        </div>
+
+        <!-- ปุ่มกลับ -->
+        <div class="level-buttons">
+            <button class="level-btn" id="backToMenuBtn">← กลับ</button>
+        </div>
+    </div>
+
+    <script src="track_playtime.js"></script>
+    <script src="level_select_v2.js"></script>
+    <script src="bg_music.js"></script>
+</body>
+
+</html>

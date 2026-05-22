@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ด่านที่ 4 - ภาษีเงินได้บุคคลธรรมดา</title>
+    <link rel="stylesheet" href="level4.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <!-- Background -->
+    <div class="background-image"></div>
+
+    <!-- Story Section -->
+    <div id="storySection" class="story-section">
+        <div class="characters-container">
+            <!-- Left Character (Hidden/Placeholder) -->
+            <div id="character-left" class="character inactive" style="visibility: hidden;">
+                <!-- No businessman here -->
+            </div>
+
+            <!-- Right Character -->
+            <div id="character-right" class="character inactive">
+                <div class="character-image">
+                    <img src="1123.png" alt="Character">
+                </div>
+            </div>
+        </div>
+
+        <div class="dialogue-box">
+            <div class="dialogue-content" id="dialogueContent">
+                <!-- Text will be injected by JS -->
+            </div>
+            <button id="nextBtn" class="next-btn">ถัดไป</button>
+        </div>
+    </div>
+
+    <!-- Game Section (Hidden by default) -->
+    <div id="gameSection" class="game-section" style="display: none;">
+        <div class="game-container">
+            <div class="game-header">
+                <div>
+                    <h1 class="game-title">ด่านที่ 4: ภาษีเงินได้บุคคลธรรมดา</h1>
+                    <p class="game-subtitle">คำนวณเงินได้สุทธิ (รายได้ - ค่าลดหย่อน)</p>
+                </div>
+                <div class="score-board">
+                    คะแนน: <span id="score">0</span>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-number">ข้อที่ <span id="questionNumber">1</span>/5</div>
+                <div id="questionContainer">
+                    <!-- Question will be injected here -->
+                </div>
+
+                <div class="input-group">
+                    <input type="number" id="answerInput" placeholder="คำตอบของคุณ" step="0.01">
+                    <button id="submitBtn" class="submit-btn">ส่งคำตอบ</button>
+                </div>
+            </div>
+
+            <button id="backBtn" class="back-btn">กลับสู่เมนู</button>
+        </div>
+    </div>
+
+    <script src="track_playtime.js"></script>
+    <script src="level4.js"></script>
+    <script src="bg_music.js"></script>
+</body>
+
+</html>

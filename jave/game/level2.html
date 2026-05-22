@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ด่านที่ 2 - คำนวณราคาสุทธิ (รวม VAT)</title>
+    <link rel="stylesheet" href="level2.css?v=10">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <!-- พื้นหลังภาพ -->
+    <div class="background-image"></div>
+
+    <!-- ส่วนเนื้อเรื่อง (Story/Dialogue) -->
+    <div id="storySection" class="story-section">
+        <!-- ตัวละคร -->
+        <div class="characters-container">
+
+            <div class="character" id="character1">
+                <div class="character-image" id="char1Image">
+                    <img src="teacher.png" alt="ครูกิต">
+                </div>
+            </div>
+        </div>
+
+        <!-- กล่องข้อความ -->
+        <div class="dialogue-box">
+            <div class="dialogue-content" id="dialogueContent">
+                <!-- ข้อความจะถูกแสดงด้วย JavaScript -->
+            </div>
+            <button class="next-btn" id="nextBtn">ถัดไป</button>
+        </div>
+    </div>
+
+    <!-- ส่วนเกม (Game Section) -->
+    <div id="gameSection" class="game-section" style="display: none;">
+        <div class="game-container">
+            <h1 class="game-title">ด่านที่ 2: คำนวณราคาสุทธิ (รวม VAT)</h1>
+
+            <!-- โจทย์ -->
+            <div class="question-container" id="questionContainer">
+                <!-- โจทย์จะถูกสร้างด้วย JavaScript -->
+            </div>
+
+            <!-- คำตอบ -->
+            <div class="answer-container">
+                <input type="number" id="answerInput" class="answer-input" placeholder="กรอกคำตอบ" step="0.01">
+                <button class="submit-btn" id="submitBtn">ส่งคำตอบ</button>
+            </div>
+
+            <!-- ข้อมูลคะแนน -->
+            <div class="score-container">
+                <div class="score-item">คะแนน: <span id="score">0</span></div>
+                <div class="score-item">คำถาม: <span id="questionNumber">1</span>/<span id="totalQuestions">5</span>
+                </div>
+            </div>
+
+            <!-- ปุ่มกลับ -->
+            <button class="back-btn" id="backBtn">← กลับไปเมนู</button>
+        </div>
+    </div>
+
+    <script src="track_playtime.js"></script>
+    <script src="level2.js?v=2"></script>
+    <script src="bg_music.js"></script>
+</body>
+
+</html>
